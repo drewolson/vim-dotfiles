@@ -270,6 +270,7 @@ function _G.lsp_on_attach(client, bufnr)
 
   local no_format = {
     'unison',
+    'racket',
   }
 
   if not in_array(client.name, no_format) then
