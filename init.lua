@@ -72,9 +72,6 @@ require("lazy").setup({
     'tpope/vim-fugitive',
   },
   {
-    'vim-test/vim-test',
-  },
-  {
     "unisonweb/unison",
     branch = "trunk",
     config = function(plugin)
@@ -96,6 +93,12 @@ require("lazy").setup({
         mappings = true
       }
     end,
+  },
+  {
+    "vim-test/vim-test",
+    dependencies = {
+      "willian/vim-test-rex",
+    }
   }
 })
 
@@ -188,8 +191,16 @@ vim.g.VimuxHeight = '50'
 vim.g.VimuxEchoNoRunner = false
 vim.o.winborder = 'single'
 
+vim.cmd("call tcomment#type#Define('gleam', '// %s')")
+
 vim.cmd([[
-  let g:test#strategy = 'vimux'
+  if !empty($REX_BLOCK) && empty($TMUX)
+    let g:test#strategy = 'rex'
+    nnoremap <leader>tc :RexCloseRunner<CR>
+  else
+    let g:test#strategy = 'vimux'
+    nnoremap <leader>tc :VimuxCloseRunner<CR>
+  endif
 
   let g:test#preserve_screen = 0
 
@@ -200,12 +211,11 @@ vim.cmd([[
   let g:test#gleam#runner = 'unitest'
 ]])
 
-vim.cmd("call tcomment#type#Define('gleam', '// %s')")
-
 vim.keymap.set('n', '<leader>rf', ':wa<CR>:TestNearest<CR>', { silent = true })
 vim.keymap.set('n', '<leader>rb', ':wa<CR>:TestFile<CR>', { silent = true })
 vim.keymap.set('n', '<leader>ra', ':wa<CR>:TestSuite<CR>', { silent = true })
 vim.keymap.set('n', '<leader>rl', ':wa<CR>:TestLast<CR>', { silent = true })
+
 vim.keymap.set('i', '<C-L>', '<SPACE>=><SPACE>')
 vim.keymap.set('n', '<LocalLeader>nt', ':Neotree toggle<CR>', { silent = true })
 vim.keymap.set('n', '<LocalLeader>nf', ':Neotree reveal<CR>', { silent = true })

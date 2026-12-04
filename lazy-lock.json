@@ -19,6 +19,7 @@
   "vim-elixir-alternative-files": { "branch": "master", "commit": "9c984c852edacccde1071900c698a405dfdae83b" },
   "vim-fugitive": { "branch": "master", "commit": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0" },
   "vim-test": { "branch": "master", "commit": "2676d84c6901e484df00b5d728bd6a345d47ee12" },
+  "vim-test-rex": { "branch": "main", "commit": "ea14a03899341ee3e031a4973248c97c11828aaa" },
   "vim-vsnip": { "branch": "master", "commit": "9bcfabea653abdcdac584283b5097c3f8760abaa" },
   "vimux": { "branch": "master", "commit": "d6cb7f63a8bb428ffc27060b7f83c77fb115589c" }
 }
