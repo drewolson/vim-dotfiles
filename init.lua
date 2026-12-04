@@ -96,9 +96,6 @@ require("lazy").setup({
   },
   {
     "vim-test/vim-test",
-    dependencies = {
-      "willian/vim-test-rex",
-    }
   }
 })
 
@@ -187,11 +184,15 @@ vim.g.vim_markdown_new_list_item_indent = 2
 vim.g.go_highlight_trailing_whitespace_error = 0
 vim.g.VimuxOrientation = 'h'
 vim.g.VimuxHeight = '50'
-vim.g.VimuxHeight = '50'
 vim.g.VimuxEchoNoRunner = false
 vim.o.winborder = 'single'
 
 vim.cmd("call tcomment#type#Define('gleam', '// %s')")
+
+require('vim_test_rex').setup({
+  split = 'right',
+  ratio = 35,
+})
 
 vim.cmd([[
   if !empty($REX_BLOCK) && empty($TMUX)
